@@ -48,7 +48,13 @@ The first bucket’s largest norm is the same for both queries. What changes is 
 
 ## BanditMIPS-α: choose which coordinate to read
 
-The original method samples coordinates uniformly. The α variant gives more probability to coordinates where the query has large magnitude. Write those probabilities as <i>p</i><sub>j</sub> ∝ |<i>q</i><sub>j</sub>|<sup>2β</sup>. If we draw coordinate <i>j</i>, dividing its product by <i>p</i><sub>j</sub> gives an unbiased estimate of the full dot product. The sampling probabilities change the variance of that estimate.
+The original method samples coordinates uniformly. The α variant gives more probability to coordinates where the query has large magnitude. Here β controls how strongly the sampler favours large entries of the query. Coordinate <i>j</i> is drawn with probability
+
+$$
+p_j = \frac{\lvert q_j\rvert^{2\beta}}{\sum_k \lvert q_k\rvert^{2\beta}}.
+$$
+
+For a sampled coordinate, divide its query–candidate product by its sampling probability. This makes the estimate of the full dot product unbiased. The sampling probabilities change the variance of that estimate.
 
 <figure class="bm-figure" id="bm-alpha">
 <figcaption>Spend the same one-coordinate budget differently</figcaption>

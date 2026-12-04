@@ -61,7 +61,7 @@ $$
 <div><b>Sparse</b><span class="time-track"><span class="fixed">Other 5 ms</span><span class="sparse-mlp">3.6 ms</span></span></div>
 </figure>
 
-That would be a 1.17× speedup for the whole token. The 10 ms and 5 ms are illustrative. The figure above counts weights; predicting elapsed time also requires knowing how efficiently the GPU can fetch them.
+That would be a 1.17× speedup for the whole token. The 10 ms and 5 ms are illustrative. The matrix diagram counts weights. Predicting elapsed time also requires knowing how efficiently the GPU can fetch them.
 
 ### What I’d try next
 
