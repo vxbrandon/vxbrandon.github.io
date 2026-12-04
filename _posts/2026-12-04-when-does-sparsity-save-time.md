@@ -1,20 +1,20 @@
 ---
 layout: research-note
 title: When does activation sparsity actually save time?
-description: What we learned from deciding which MLP weights to load during decoding.
+description: A timing result from CATS, and what it tells us about decoding.
 ---
-Suppose half the gates in a Transformer’s feed-forward layer are zero for the next token. How much faster can we generate it? Even an exact count of the zeros leaves out one crucial detail. Does the GPU still fetch the weights behind those gates?
+One number from our CATS paper needs a little context. At 50% activation sparsity, our GPU kernel ran about 1.4× as fast as the dense MLP. We timed the feed-forward block. How much of that gain would you notice while generating a token?
 
-### Follow one gate
+First, where did the speedup come from? Each channel in a gated MLP has a number that scales its contribution to the output. In CATS we round the smallest gates in absolute value down to zero. A channel that drops out on one token can be active again on the next.
 
-In a gated MLP, a gate value multiplies a corresponding value from another projection. If we set the gate to zero, that channel contributes zero to the output. In CATS we set gates with small absolute activations to zero. The surviving channels can change with every token.
+A dense kernel still reads the weights for those channels. During single-token decoding, fetching the weights can take longer than doing the multiplication. Our kernel uses the gates to decide which weights to fetch.
 
-A dense implementation can still load every weight and then multiply by zeros. Our sparse kernel uses the gate mask when deciding which weights to load. This matters during single-token decoding, where moving weights from memory can take longer than the arithmetic itself.
+Here’s how I’d read the timing. Suppose a token takes 10 ms to generate and the MLP accounts for 5 ms. These are round numbers for illustration. With a 1.4× faster MLP, the new time per token would be
 
-### What the benchmark measured
+$$
+5\,\mathrm{ms} + \frac{5\,\mathrm{ms}}{1.4} \approx 8.6\,\mathrm{ms}.
+$$
 
-At 50% sparsity, our kernel benchmark reported roughly a 1.4× speedup over the dense MLP. That measurement covers the MLP. Generating a whole token also takes time in attention and elsewhere in the model.
+That works out to about 1.17× for the whole token. On another GPU, the first number I’d want to know is the fraction of decoding time spent in the MLP. That tells me how much room there is for this particular optimisation.
 
-For an illustrative calculation, imagine a token takes 10 ms, including 5 ms in the MLP. Making that part 1.4× faster brings the total to about 8.6 ms, or a 1.17× end-to-end speedup. Those times are hypothetical. The useful measurement for a new GPU or workload is how much of the original latency the sparse kernel can actually affect.
-
-[Benchmark and methods, section 5.2](https://arxiv.org/abs/2404.08763) · [Implementation](https://github.com/ScalingIntelligence/CATS)
+[Paper, section 5.2](https://arxiv.org/abs/2404.08763) · [Code](https://github.com/ScalingIntelligence/CATS)
