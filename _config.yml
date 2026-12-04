@@ -1,0 +1,15 @@
+title: Je-Yong Lee
+description: Research notes on sparse computation and efficient machine learning.
+theme: minima
+baseurl: ""
+permalink: /writing/:slug/
+header_pages:
+  - projects.md
+  - writing.md
+  - about.md
+exclude: [README.md, Gemfile, Gemfile.lock]
+giscus:
+  repo: ""
+  repo_id: ""
+  category: ""
+  category_id: ""

@@ -1,0 +1,10 @@
+---
+layout: page
+title: Writing
+permalink: /writing/
+---
+{% for post in site.posts %}
+## [{{ post.title }}]({{ post.url | relative_url }})
+
+{{ post.date | date: "%-d %B %Y" }} · {{ post.description }}
+{% endfor %}
