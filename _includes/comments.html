@@ -1,0 +1,12 @@
+{% assign comments = site.giscus %}
+{% if comments.repo != empty and comments.repo_id != empty and comments.category != empty and comments.category_id != empty %}
+<section aria-label="Comments">
+  <h2>Discussion</h2>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ comments.repo | escape }}" data-repo-id="{{ comments.repo_id | escape }}"
+    data-category="{{ comments.category | escape }}" data-category-id="{{ comments.category_id | escape }}"
+    data-mapping="pathname" data-strict="1" data-reactions-enabled="1"
+    data-input-position="top" data-theme="preferred_color_scheme" data-lang="en"
+    data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+{% endif %}
