@@ -2,13 +2,13 @@
 layout: default
 title: Home
 ---
-# Hi, I’m Jeyong.
+I’m a final-year maths student at Worcester College, Oxford. I’ve worked on efficient machine learning at the Stanford AI Lab and built a football pricing engine as co-founder and CTO of The Beautiful Game. This year my dissertation is on machine unlearning.
 
-I study maths at Oxford. Most of my research has been about making machine learning algorithms faster. This is where I keep my papers and write about the questions I’m still working through.
+## Papers
 
-## Research
-
-In CATS, we looked at what happens when you set half the gates in a language model’s feed-forward layers to zero. The tricky part was getting the GPU to skip the corresponding memory reads. [Paper and code]({{ '/projects/' | relative_url }}#cats)
+- [CATS]({{ '/projects/' | relative_url }}#cats) · Sparse language model inference · COLM 2024
+- [BanditMIPS]({{ '/projects/' | relative_url }}#banditmips) · Faster inner product search · ICML 2024
+- [MABSplit]({{ '/projects/' | relative_url }}#mabsplit) · Faster random forest training · NeurIPS 2022
 
 ## Writing
 
