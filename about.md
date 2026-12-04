@@ -3,8 +3,6 @@ layout: page
 title: About
 permalink: /about/
 ---
-My name is Je-Yong Lee. I go by Jeyong. I’m in my fourth year of maths at Worcester College, Oxford, and I’ve worked on efficient machine learning with the Stanford AI Lab.
+At the Stanford AI Lab I worked with Azalia Mirhoseini on activation sparsity. A question I still think about is why a language model uses different neurons for different tokens. In CATS we used that variation to speed up inference. I’d like to understand how it arises during training.
 
-One question I keep coming back to is why a network uses different neurons for different inputs. With CATS, we took that observation and tried to get a GPU to do less work on each token. I’d like to understand how that selectivity arises during training.
-
-Outside research, I play football. I’m happiest in central midfield.
+I took time out of my Oxford MMath to co-found The Beautiful Game. As CTO, I built the engine that priced combinations of players, actions and locations on a football pitch. I play too, usually in central midfield.
