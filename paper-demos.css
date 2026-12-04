@@ -1,0 +1,19 @@
+.paper-demo { margin: 1.4rem 0; padding: clamp(1rem,3vw,1.6rem); border: 1px solid #bbc9c0; border-radius: 8px; background: #f4f5ed; color: #213d36; }
+.paper-demo figcaption { font: 600 1.25rem/1.35 Georgia,serif; margin-bottom: .35rem; }
+.paper-demo small { display:block; color:#4a5a50; }
+.paper-demo label { display:block; margin-top:1rem; font-weight:600; }
+.paper-demo input { display:block; width:min(100%,22rem); margin:.5rem 0 1rem; accent-color:#146552; }
+.paper-demo .row {display:grid;grid-template-columns:4.4rem 1fr;align-items:center;gap:.65rem;margin:.55rem 0;}
+.paper-demo .grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+.paper-demo .cell {text-align:center;padding:.45rem 0;font:600 clamp(.75rem,2.5vw,1rem)/1.25 monospace;border:1px solid #a5b5a9;border-radius:3px;}
+.paper-demo .keep {color:white;background:#246452;}
+.paper-demo .skip {color:#58635b;background:#e3e6da;text-decoration:line-through;}
+.paper-demo .track {height:1.2rem;background:#e1e6db;position:relative;border-radius:.2rem;}
+.paper-demo .interval {background:#246452;position:absolute;top:.28rem;height:.65rem;border-radius:4px;}
+.paper-demo .out {background:repeating-linear-gradient(45deg,#8e9990,#8e9990 2px,transparent 2px,transparent 4px);border:1px solid #68776d;box-sizing:border-box;}
+.paper-demo .interval-row {display:grid;grid-template-columns:1rem 1fr 5.6rem;align-items:center;gap:.5rem;margin:.6rem 0;font-variant-numeric:tabular-nums;}
+.paper-demo .samples {display:flex;align-items:center;gap:3px;min-height:3rem;}
+.paper-demo .sample {flex:1;text-align:center;padding:.35rem 0;background:#286452;color:white;font-weight:600;border-radius:3px;}
+.paper-demo .class-b {background:#85481f;}
+.paper-demo .cut {height:2.8rem;border-left:3px dashed #202e28;margin:0 3px;}
+.paper-demo .readout {margin:.75rem 0 0;min-height:1.6em;}
