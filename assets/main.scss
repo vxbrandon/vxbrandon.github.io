@@ -1,0 +1,14 @@
+---
+---
+@import "minima";
+$ink: #1a302f;
+body { background: #fcfbf7; color: $ink; line-height: 1.65; }
+.site-header { border-top: 3px solid #245e53; }
+.wrapper { max-width: 48rem; }
+h1, h2, h3, .post-title { font-family: Georgia, serif; line-height: 1.16; }
+h1, .post-title { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.04em; }
+h2 { margin-top: 1.8rem; }
+.page-content { padding: 3rem 0; }
+a, a:visited { color: #1d6153; }
+.page-content a { text-decoration: underline; text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid #1d6153; outline-offset: 3px; }
